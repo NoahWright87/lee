@@ -37,7 +37,7 @@ export const COPY = {
 
   mainMenu: {
     title: { author: "ai", text: "Lee" },
-    subtitle: { author: "ai", text: "Choose a ship, crew it with Lees, and see how far you get." },
+    subtitle: { author: "ai", text: "Pick a ship, fill it with Lees, and see how far you get." },
     newRun: { author: "ai", text: "New Run" },
     saveTooOld: { author: "ai", text: "This saved run is from an older version and can’t be continued." },
     saveUnreadable: { author: "ai", text: "The saved run couldn’t be read, so it can’t be continued." },
