@@ -1,0 +1,97 @@
+/* ------------------------------------------------------------ after a fight */
+
+.xp-list,
+.memorial,
+.release-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xp-row,
+.memorial-row,
+.release-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 14px;
+}
+
+.xp-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.xp-gain {
+  color: #ffe08a;
+}
+
+.level-up {
+  color: var(--win);
+  font-weight: 800;
+}
+
+.memorial-row div {
+  flex: 1;
+  font-style: italic;
+}
+
+.memorial-row small {
+  color: var(--ink-dim);
+}
+
+.release-row span {
+  flex: 1;
+}
+
+.level-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 44px;
+}
+
+.level-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #ffe08a;
+  color: #10233a;
+}
+
+.xp-bar {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: #0a1a2a;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: #ffe08a;
+}
+
+.lee-mini {
+  flex-direction: row;
+  align-items: center;
+}
+
+.lee-mini .card-title {
+  flex: 1;
+}
+
+.bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.big-btn.bonus.suggested {
+  border-color: #ffe08a;
+}

@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------ full screens */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse at top, rgba(13, 44, 77, 0.92), rgba(6, 22, 38, 0.97) 70%);
+}
+
+.screen-body {
+  padding: calc(max(8px, env(safe-area-inset-top)) + 48px) 14px 28px;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen-body h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.screen-body h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+
+.screen-body h2.win {
+  color: var(--win);
+}
+
+.screen-body h2.lose {
+  color: var(--lose);
+}
+
+.subtitle {
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin-top: -6px;
+}
+
+.screen-body.menu {
+  min-height: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 64px;
+  letter-spacing: 0.06em;
+  color: #ffe08a;
+  text-shadow: 0 3px 0 #3b2a14;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.menu-buttons .big-btn small,
+.bonus small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.big-btn.danger,
+.hud-btn.danger {
+  border-color: rgba(255, 138, 122, 0.6);
+  color: var(--lose);
+}
+
+.save-error {
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 138, 122, 0.12);
+  border: 1px solid rgba(255, 138, 122, 0.5);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}

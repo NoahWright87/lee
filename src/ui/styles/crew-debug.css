@@ -1,0 +1,61 @@
+/* ------------------------------------------------------------ crew debug */
+
+.crew-debug {
+  position: absolute;
+  left: 6px;
+  top: max(52px, calc(env(safe-area-inset-top) + 46px));
+  width: min(70%, 330px);
+  max-height: 60%;
+  overflow: hidden;
+  font: 10px/1.25 ui-monospace, Menlo, monospace;
+  background: rgba(0, 10, 20, 0.72);
+  border: 1px solid rgba(64, 224, 255, 0.4);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#hud .crew-debug-head {
+  pointer-events: auto;
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  color: #40e0ff;
+  background: rgba(64, 224, 255, 0.12);
+  border: 0;
+  padding: 5px 7px;
+}
+
+.crew-debug-body {
+  padding: 4px 7px 6px;
+}
+
+.cd-lee {
+  margin-bottom: 4px;
+}
+
+.cd-lee.lost {
+  opacity: 0.45;
+}
+
+.cd-line {
+  color: #fff;
+  font-weight: 700;
+}
+
+.cd-why {
+  color: #ffe08a;
+}
+
+.cd-opts,
+.cd-need {
+  color: #9fc4d8;
+}
+
+.cd-needs {
+  margin-top: 4px;
+  border-top: 1px solid rgba(64, 224, 255, 0.3);
+  padding-top: 3px;
+}

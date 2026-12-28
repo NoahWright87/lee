@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------ cards */
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.card .big-btn {
+  flex: none;
+  font-size: 16px;
+}
+
+.card-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.card-names {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.card-sub {
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+.card-sub.slots {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.card-text {
+  line-height: 1.35;
+}
+
+.card-cost {
+  color: #ffc9a0;
+  line-height: 1.35;
+}
+
+.card-trait {
+  color: #ffe08a;
+  font-size: 13px;
+}
+
+.card-figure {
+  height: 48px;
+}
+
+.item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.item-icon.big {
+  font-size: 34px;
+  width: 44px;
+}
+
+.iron-e {
+  font-family: Georgia, serif;
+  font-weight: 900;
+  background: linear-gradient(160deg, #f4f7fa 0%, #9aa6b2 40%, #e3e8ec 55%, #6e7a86 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 #1a1a1a);
+}
+
+.tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  letter-spacing: 0.03em;
+}
+
+.stat-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+
+.stat-bar {
+  display: grid;
+  grid-template-columns: 62px 1fr 38px;
+  gap: 5px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.sb-k {
+  color: var(--ink-dim);
+}
+
+.sb-v {
+  text-align: right;
+}
+
+.sb-bar {
+  height: 6px;
+  background: #0a1a2a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sb-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+.sb-fill.up {
+  background: var(--win);
+}
+
+.sb-fill.down {
+  background: var(--lose);
+}
+
+.full-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  font-size: 11.5px;
+}
+
+.full-stats .fs {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-dim);
+}
+
+.full-stats .fs.up b {
+  color: var(--win);
+}
+
+.full-stats .fs.down b {
+  color: var(--lose);
+}
+
+.ship-card canvas {
+  align-self: center;
+  max-width: 100%;
+}
+
+.ship-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.ship-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.ship-stat small {
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+
+.loadout-icons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.crew-so-far {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.crew-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+}
+
+.chip-figure {
+  height: 30px;
+}
+
+.chip-figure.lost {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
