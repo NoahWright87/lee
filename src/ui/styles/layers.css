@@ -1,0 +1,35 @@
+/* ------------------------------------------------------------ Phase 4: layers */
+
+#hud > .hud-top {
+  z-index: 8;
+}
+
+#hud > .tune-panel {
+  z-index: 9;
+}
+
+#hud > .tune-panel,
+#hud .screen,
+#hud .modal,
+#hud .refit-top,
+#hud .setup-below,
+#hud select,
+#hud input {
+  pointer-events: auto;
+}
+
+.full-screen .hud-top .seg {
+  display: none;
+}
+
+.gear-btn {
+  font-size: 17px;
+  line-height: 1;
+  min-width: 38px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}

@@ -1,0 +1,78 @@
+/* ------------------------------------------------------------ streamlined screens */
+
+/* A card that is itself the button (ship choice, rewards). */
+#hud .card.pick {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+#hud .card.pick:active {
+  border-color: var(--ink);
+  transform: scale(0.99);
+}
+
+.ship-card.pick .card-row {
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ship-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 3px;
+}
+
+.ship-kit .chip-figure {
+  height: 26px;
+}
+
+.ship-kit .loadout-icons {
+  margin-left: 6px;
+}
+
+.item-line .card-names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#hud .more-btn {
+  align-self: flex-start;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-dim);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  padding: 2px 0;
+}
+
+/* Cargo chips: small, so a full hold still fits. */
+.rf-list {
+  gap: 4px;
+  padding: 5px;
+}
+
+.rf-list .chip {
+  min-height: 30px;
+  padding: 2px 8px 2px 6px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.rf-list .chip .item-icon {
+  font-size: 15px;
+}
+
+.rf-list .chip-figure {
+  height: 24px;
+}

@@ -1,0 +1,308 @@
+/* ------------------------------------------------------------ Phase 7: role icons and crew bars */
+
+/* Pinned to the top left, just under the top bar: a role icon per row (a tap moves a Lee), a column per Lee beside it.
+   They never move with the split between the views, so a thumb can rest on them. The engaged enemy's smaller panel mirrors it on the right. */
+.action-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(max(8px, env(safe-area-inset-top)) + 46px);
+  height: 250px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.crew-bars {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+
+.crew-bars.mine {
+  left: 6px;
+  width: 58%;
+}
+
+.crew-bars.theirs {
+  right: 6px;
+  width: 38%;
+  opacity: 0;
+}
+
+.cb-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--cb-row);
+  display: flex;
+  align-items: center;
+}
+
+.crew-bars.theirs .cb-row {
+  justify-content: flex-end;
+}
+
+#hud .action-btn {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: var(--cb-icon);
+  height: var(--cb-icon);
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid #1a120a;
+  background: #2a3f57;
+  color: var(--ink);
+  font: 800 8.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+}
+
+.action-btn::after {
+  /* The hold ring: fills toward the next repeat. */
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  background: conic-gradient(rgba(246, 231, 193, 0.45) calc(var(--hold, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%);
+  pointer-events: none;
+}
+
+.action-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.action-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.action-btn.job-sail { background: #24506e; }
+.action-btn.job-fire { background: #6b4a1e; }
+.action-btn.job-board { background: #6e2a2a; }
+.action-btn.job-fix { background: #2f5a3a; }
+.action-btn.job-sail.retreat { background: #b98a2a; color: #1a120a; }
+.action-btn.job-board.charge { background: #c23b2a; }
+.action-btn.disabled { filter: grayscale(1) brightness(0.6); }
+.action-btn.full { opacity: 0.75; }
+
+.action-btn.shake {
+  animation: shake 0.28s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* The enemy's role icons: just a mark, not a button. */
+.cb-icon {
+  width: var(--cb-icon);
+  height: var(--cb-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(30, 20, 14, 0.7);
+  border: 1.5px solid #e2402c;
+  font-size: 14px;
+}
+
+/* One column per Lee: HP is the height, color is the type. A hit flashes, then the red trail drains. */
+.cb-bar {
+  --c: #c0392b;
+  --w: 16px;
+  --h: 34px;
+  --hp: 100%;
+  --lag: 100%;
+  --p: 0%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  background: rgba(8, 14, 24, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  border-radius: 3px;
+  will-change: transform;
+}
+
+.crew-bars.theirs .cb-bar,
+.crew-bars.theirs .cb-sym {
+  left: auto;
+  right: 0;
+}
+
+.cb-lag,
+.cb-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2px;
+}
+
+.cb-lag {
+  height: var(--lag);
+  background: #e8402c;
+  transition: height 0.7s ease-out 0.25s;
+}
+
+.cb-bar.healing .cb-lag {
+  transition: none;
+}
+
+.cb-fill {
+  height: var(--hp);
+  background: var(--c);
+}
+
+.cb-bar.hit .cb-fill {
+  filter: brightness(2.4) saturate(0.1);
+}
+
+.cb-bar.low .cb-fill {
+  animation: cb-low 0.8s ease-in-out infinite;
+}
+
+@keyframes cb-low {
+  50% { filter: brightness(1.6); }
+}
+
+.cb-chev {
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  transform: translateX(-50%);
+  font: 700 7px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.cb-chev.up { color: #7dff8a; }
+.cb-chev.down { color: #ff6a5a; }
+
+.cb-prog {
+  /* A thin line up the left edge: progress on what it's doing (only while working). */
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  height: var(--p);
+  background: var(--ink);
+  opacity: 0;
+}
+
+.cb-bar.busy .cb-prog {
+  opacity: 0.9;
+}
+
+.cb-lv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  text-align: center;
+  font: 800 8px/1 system-ui, sans-serif;
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+  pointer-events: none;
+}
+
+.cb-bar.transit {
+  opacity: 0.7;
+}
+
+.cb-bar.away {
+  outline: 1.5px dashed rgba(255, 90, 90, 0.9);
+  outline-offset: 1px;
+}
+
+.cb-bar.fighting {
+  box-shadow: 0 0 0 2px #ff3020;
+}
+
+/* On an order: a bright border while the Lee is away answering a tap. */
+.cb-bar.order {
+  box-shadow: 0 0 0 2px #ffd27a, 0 0 6px 1px rgba(255, 210, 122, 0.8);
+}
+
+.cb-bar.hollow {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px dashed rgba(246, 231, 193, 0.55);
+}
+
+.cb-bar.dead {
+  animation: pip-death 0.6s ease-in forwards;
+}
+
+.cb-sym {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+@keyframes pip-death {
+  0% { filter: brightness(2); }
+  40% { filter: brightness(2) saturate(0); }
+  100% { opacity: 0; filter: saturate(0); scale: 0.3; }
+}
+
+.stopped-badge {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 800 11px/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: #1a120a;
+  background: #f2c14e;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.speed-btn {
+  min-width: 46px;
+}
+
+/* Phase 5: the action buttons and pips take the top of the close-up; the gauges sit along its bottom edge. */
+.strip-gauges {
+  inset: auto 6px 6px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.strip-gauges .gauge {
+  position: static;
+  padding: 2px 6px;
+  font-size: 10px;
+}
+
+.strip-gauges .gauge-bar {
+  width: 40px;
+}
+
+.sink-banner {
+  bottom: 34px;
+}

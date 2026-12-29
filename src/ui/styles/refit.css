@@ -1,0 +1,480 @@
+/* ------------------------------------------------------------ refit */
+
+.refit-top {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: calc(max(8px, env(safe-area-inset-top)) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: calc(100% - 50px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 36px;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.tab.on {
+  background: var(--ink);
+  color: #10233a;
+}
+
+.next-fight {
+  font-size: 12px;
+  color: #ffd9b0;
+  text-shadow: 0 1px 2px #000;
+}
+
+.stat-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(8, 20, 34, 0.78);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+}
+
+.sc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sc-k {
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.sc-v {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sc-row.up .sc-v {
+  color: var(--win);
+}
+
+.sc-row.down .sc-v {
+  color: var(--lose);
+}
+
+.sc-row.same .sc-v {
+  color: #ffe08a;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.warning {
+  font-size: 11.5px;
+  color: #ffc9a0;
+  text-shadow: 0 1px 2px #000;
+}
+
+.warning::before {
+  content: '⚠ ';
+}
+
+.setup-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.setup-below {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 58px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.setup-grid.hidden {
+  display: none;
+}
+
+.token .lv {
+  position: absolute;
+  left: -4px;
+  bottom: -2px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: #ffe08a;
+  color: #10233a;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #10233a;
+}
+
+.token.flag img {
+  filter: drop-shadow(0 0 4px #ff8a7a);
+}
+
+.token img {
+  height: 40px;
+}
+
+/* Parts tab: slot markers on tiles. */
+.tile.no-slot .tile-face {
+  opacity: 0.25;
+}
+
+.tile.fits .tile-face {
+  background: rgba(123, 224, 138, 0.25);
+  border-color: rgba(123, 224, 138, 0.95);
+  border-style: solid;
+}
+
+.tile.dim {
+  opacity: 0.35;
+}
+
+.slot-mark {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}
+
+.slot-mark.selected {
+  outline: 2px solid #ffe08a;
+  border-radius: 6px;
+}
+
+.slot-mark .slot-item {
+  font-size: 22px;
+}
+
+.slot-glyph {
+  font-size: 15px;
+  opacity: 0.55;
+}
+
+.slot-arrow {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffe08a;
+}
+
+.slot-att {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  font-size: 13px;
+}
+
+/* Rail markers sit on their edge of the tile. */
+.slot-mark.rail {
+  inset: auto;
+  width: 30px;
+  height: 30px;
+}
+
+.slot-mark.rail.edge-port {
+  top: -4px;
+  left: calc(50% - 15px);
+}
+
+.slot-mark.rail.edge-starboard {
+  bottom: -4px;
+  left: calc(50% - 15px);
+}
+
+.slot-mark.rail.edge-bow {
+  right: -4px;
+  top: calc(50% - 15px);
+}
+
+.slot-mark.rail.edge-stern {
+  left: -4px;
+  top: calc(50% - 15px);
+}
+
+.chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 12.5px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  text-align: left;
+}
+
+.chip.on {
+  background: var(--ink);
+  color: #10233a;
+}
+
+.chip.fits {
+  border-color: var(--win);
+}
+
+.chip.dim {
+  opacity: 0.4;
+}
+
+.cargo-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+}
+
+.cargo {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed var(--line);
+}
+
+.cargo-cat {
+  width: 100%;
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-top: 2px;
+}
+
+.crew-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.crew-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(8, 20, 34, 0.85);
+  border: 1px solid var(--line);
+}
+
+.crew-item.on {
+  border-color: #ffe08a;
+}
+
+.crew-item.flag {
+  border-color: var(--lose);
+}
+
+.ci-names {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ci-names small {
+  color: var(--ink-dim);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ci-trinkets {
+  display: flex;
+  gap: 4px;
+}
+
+.trinket-slot {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  font-size: 18px;
+  padding: 0;
+}
+
+.trinket-slot.on {
+  border: 2px solid #ffe08a;
+}
+
+.trinket-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enc-boat {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(8, 20, 34, 0.85);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#hud select,
+#hud input {
+  font: inherit;
+  font-size: 14px;
+  min-height: 34px;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+
+#hud input[type='number'] {
+  width: 56px;
+}
+
+.hud-btn.primary {
+  background: var(--ink);
+  color: #10233a;
+}
+
+.lee-card .item-card {
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+.lee-card {
+  bottom: 6px;
+  max-height: 58%;
+}
+
+/* Fit the top bar on a narrow phone during a fight. */
+.hud-top {
+  gap: 6px;
+}
+
+.hud-top .hud-btn,
+.hud-top .gear-btn {
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+
+.hud-top .fight-pill {
+  font-size: 11px;
+  padding: 5px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.result {
+  padding-top: calc(max(8px, env(safe-area-inset-top)) + 46px);
+  align-items: flex-start;
+}
+
+.result-card {
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.setup-bar .start-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  padding: 8px 26px;
+}
+
+.setup-bar .start-btn small {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.setup-below.tab-crew,
+.setup-below.tab-sandbox {
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(6, 18, 32, 0.96);
+  border: 1px solid var(--line);
+}
+
+/* Refit cards stay compact so the boat and its arcs show above them. */
+.setup-mode .lee-card {
+  max-height: 40%;
+  font-size: 12.5px;
+  padding: 8px 10px;
+}
+
+.setup-mode .lee-card .card {
+  gap: 5px;
+  font-size: 12.5px;
+}
+
+.setup-mode .lee-card .item-icon.big {
+  font-size: 26px;
+  width: 34px;
+}
+
+.setup-mode .lee-card .card-title,
+.setup-mode .lee-card .card-name {
+  font-size: 15px;
+}
+
+.setup-mode .lee-card .card-flavor {
+  display: none;
+}
+
+.setup-mode .lee-card .full-stats {
+  font-size: 10.5px;
+}
+
+.lee-card > .card-buttons:first-child {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
