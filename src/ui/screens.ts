@@ -23,6 +23,8 @@ import { shipPreview } from './shipPreview';
 
 declare const __BUILD__: string;
 const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
+/** The main menu's subtitle, picked at random once per page load. */
+const MENU_SUBTITLE = COPY.mainMenu.subtitles[Math.floor(Math.random() * COPY.mainMenu.subtitles.length)].text;
 
 type PostStep = 'results' | 'levels' | 'capture' | 'surrender' | 'reward';
 
@@ -161,7 +163,7 @@ export class Screens {
   private renderMenu(body: HTMLElement): void {
     const ctl = this.ctl;
     body.classList.add('menu');
-    body.append(el('h1', 'title', COPY.mainMenu.title.text), el('div', 'subtitle', COPY.mainMenu.subtitle.text));
+    body.append(el('h1', 'title', COPY.mainMenu.title.text), el('div', 'subtitle', MENU_SUBTITLE));
     const buttons = el('div', 'menu-buttons');
     buttons.append(button(COPY.mainMenu.newRun.text, 'big-btn primary', () => ctl.newRun()));
     if (ctl.canContinue() && ctl.saved.ok) {

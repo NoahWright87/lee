@@ -37,7 +37,12 @@ export const COPY = {
 
   mainMenu: {
     title: { author: "ai", text: "Lee" },
-    subtitle: { author: "ai", text: "Choose a ship, crew it with Lees, and see how far you get." },
+    /** One is picked at random each time the page loads. Add more any time. */
+    subtitles: [
+      { author: "noah", text: "Sail the Seas with your Lees!" },
+      { author: "noah", text: "A pun-derful pirate adventure!" },
+      { author: "noah", text: "Beware the Ness monster!" },
+    ],
     newRun: { author: "ai", text: "New Run" },
     saveTooOld: { author: "ai", text: "This saved run is from an older version and can’t be continued." },
     saveUnreadable: { author: "ai", text: "The saved run couldn’t be read, so it can’t be continued." },
