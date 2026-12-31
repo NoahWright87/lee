@@ -66,7 +66,7 @@ export const COPY = {
 
   chooseShip: {
     heading: { author: "ai", text: "Choose a ship" },
-    subtitle: { author: "ai", text: "Each comes crewed and fitted. You start in port." },
+    subtitle: { author: "ai", text: "Every ship comes with a crew and gear. You start in port." },
     customText: {
       author: "ai",
       text: "Start in a port with every service and a wide stock. Buy a hull, hire a crew, fit it out, then sail.",
