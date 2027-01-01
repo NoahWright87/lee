@@ -68,7 +68,7 @@ export const COPY = {
     heading: { author: "ai", text: "Choose a ship" },
     customText: {
       author: "ai",
-      text: "Start in a port with every service and a wide stock. Buy a hull, hire a crew, fit it out, then sail.",
+      text: "Start from scratch in a fully stocked port: buy a hull, hire a crew, fit it out and sail.",
     },
   },
 
