@@ -198,7 +198,7 @@ export class Screens {
   private renderChooseShip(body: HTMLElement): void {
     const ctl = this.ctl;
     const t = ctl.tuning;
-    body.append(el('h2', '', COPY.chooseShip.heading.text), el('div', 'subtitle', COPY.chooseShip.subtitle.text));
+    body.append(el('h2', '', COPY.chooseShip.heading.text));
     // Difficulty: one row of three.
     const diffs = el('div', 'row seg center');
     for (const id of DIFFICULTY_ORDER) {
